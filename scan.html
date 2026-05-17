@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Upload or capture a skin image for preliminary AI-powered analysis with SkinLens."
+    >
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Scan | SkinLens</title>
+  </head>
+  <body>
+    <!-- Header and Navigation -->
+    <header class="site-header" id="top">
+      <nav class="navbar" id="main-navigation" aria-label="Main navigation">
+        <a class="navbar__logo" href="index.html" aria-label="SkinLens home">
+          <img
+            class="navbar__logo-image"
+            src="images/favicon.png"
+            alt=""
+          >
+          <span class="navbar__logo-text">SkinLens</span>
+        </a>
+
+        <ul class="navbar__links">
+          <li class="navbar__item">
+            <a class="navbar__link" href="index.html#home">Home</a>
+          </li>
+          <li class="navbar__item">
+            <a class="navbar__link" href="index.html#about">About</a>
+          </li>
+          <li class="navbar__item">
+            <a class="navbar__link" href="scan.html">Scan</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <!-- Upload Section -->
+      <section class="scan-upload" id="scan" aria-labelledby="scan-title">
+        <div class="scan-upload__content">
+          <h1 class="scan-upload__title" id="scan-title">
+            Upload a Skin Image for Analysis
+          </h1>
+
+          <p class="scan-upload__description">
+            Choose a clear image or use your device camera to prepare a
+            preliminary SkinLens AI scan.
+          </p>
+
+          <form class="scan-form" id="scanForm" action="result.html">
+            <div class="scan-form__group">
+              <!-- Custom Upload Card -->
+              <label
+                class="upload-card"
+                id="uploadCard"
+                for="imageUpload"
+              >
+                <span class="upload-card__icon" aria-hidden="true">+</span>
+                <span class="upload-card__title">Upload Skin Image</span>
+                <span class="upload-card__text">
+                  Drag and drop or click to browse
+                </span>
+              </label>
+
+              <input
+                class="scan-form__input upload-card__input"
+                type="file"
+                id="imageUpload"
+                name="imageUpload"
+                accept="image/*"
+              >
+            </div>
+
+            <!-- OR Divider -->
+            <div class="scan-divider" aria-hidden="true">
+              <span class="scan-divider__line"></span>
+              <span class="scan-divider__text">OR</span>
+              <span class="scan-divider__line"></span>
+            </div>
+
+            <div class="scan-form__group">
+              <p class="scan-form__label">Capture image with camera</p>
+              <button
+                class="button button--secondary scan-form__camera-button"
+                type="button"
+                id="cameraBtn"
+              >
+                Open Camera
+              </button>
+            </div>
+
+            <!-- Live Camera Section -->
+            <section
+              class="camera-preview image-preview"
+              id="cameraContainer"
+              aria-labelledby="camera-title"
+              hidden
+            >
+              <h2 class="camera-preview__title" id="camera-title">
+                Live Camera
+              </h2>
+
+              <video
+                class="camera-preview__video"
+                id="cameraVideo"
+                autoplay
+                playsinline
+                width="640"
+                height="480"
+              >
+                Your browser does not support live camera preview.
+              </video>
+
+              <button
+                class="button button--secondary camera-preview__capture-button"
+                type="button"
+                id="captureBtn"
+              >
+                Capture Photo
+              </button>
+
+              <!-- Hidden canvas used to turn the camera frame into an image -->
+              <canvas class="camera-preview__canvas" id="cameraCanvas" hidden>
+              </canvas>
+            </section>
+
+            <figure class="image-preview image-preview--hidden" id="imagePreview">
+              <img
+                class="image-preview__image"
+                id="previewImage"
+                src=""
+                alt="Selected skin image preview"
+              >
+              <figcaption class="image-preview__caption">
+                Image preview
+              </figcaption>
+            </figure>
+          </form>
+
+          <!-- Analyze Action Section -->
+          <section
+            class="analyze-action"
+            id="analyze-section"
+            aria-labelledby="analyze-title"
+          >
+            <!-- <h2 class="analyze-action__title" id="analyze-title">
+              Ready to Analyze?
+            </h2>
+            <p class="analyze-action__text">
+              Once your image is uploaded or captured, start the AI skin
+              analysis.
+            </p> -->
+            <button
+              class="button button--primary analyze-action__button"
+              type="button"
+              id="analyzeBtn"
+            >
+              Analyze Image
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <!-- Instructions Section -->
+      <section
+        class="scan-instructions"
+        id="instructions"
+        aria-labelledby="instructions-title"
+      >
+        <h2 class="scan-instructions__title" id="instructions-title">
+          Image Guidelines
+        </h2>
+
+        <ul class="scan-instructions__list">
+          <li class="scan-instructions__item">Upload a clear image.</li>
+          <li class="scan-instructions__item">Ensure proper lighting.</li>
+          <li class="scan-instructions__item">Avoid blurry images.</li>
+        </ul>
+      </section>
+
+      <!-- Loading Spinner Section -->
+      <section
+        class="loading"
+        id="loadingSpinner"
+        aria-label="Analysis loading status"
+        hidden
+      >
+        <p class="loading__text">Analyzing image, please wait...</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="site-footer__text">
+        &copy; 2026 SkinLens. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

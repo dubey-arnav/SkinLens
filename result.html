@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="View your preliminary SkinLens AI skin analysis result dashboard."
+    >
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <title>Results | SkinLens</title>
+  </head>
+  <body>
+    <!-- Header and Navigation -->
+    <header class="site-header" id="top">
+      <nav class="navbar" id="main-navigation" aria-label="Main navigation">
+        <a class="navbar__logo" href="index.html" aria-label="SkinLens home">
+          <img
+            class="navbar__logo-image"
+            src="images/favicon.png"
+            alt=""
+          >
+          <span class="navbar__logo-text">SkinLens</span>
+        </a>
+
+        <ul class="navbar__links">
+          <li class="navbar__item">
+            <a class="navbar__link" href="index.html#home">Home</a>
+          </li>
+          <li class="navbar__item">
+            <a class="navbar__link" href="index.html#about">About</a>
+          </li>
+          <li class="navbar__item">
+            <a class="navbar__link" href="scan.html">Scan</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <!-- Result Dashboard Section -->
+      <section
+        class="result-dashboard"
+        id="results"
+        aria-labelledby="result-title"
+      >
+        <div class="result-dashboard__header">
+          <h1 class="result-dashboard__title" id="result-title">
+            SkinLens Analysis Result
+          </h1>
+          <p class="result-dashboard__description">
+            Review your preliminary AI-powered skin risk summary below.
+          </p>
+        </div>
+
+        <div class="result-dashboard__content">
+          <article class="result-card result-card--image">
+            <h2 class="result-card__title">Uploaded Image</h2>
+            <figure class="result-image">
+              <img
+                class="result-image__preview"
+                id="resultImage"
+                src=""
+                alt="Uploaded skin image result preview"
+              >
+              <figcaption class="result-image__caption">
+                Uploaded image preview will appear here.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="result-card result-card--summary">
+            <h2 class="result-card__title">Risk Summary</h2>
+
+            <dl class="result-metrics">
+              <div class="result-metrics__item">
+                <dt class="result-metrics__label">Risk Level</dt>
+                <dd class="result-metrics__value" id="riskLevel">
+                  Pending Analysis
+                </dd>
+              </div>
+
+              <div class="result-metrics__item">
+                <dt class="result-metrics__label">Confidence</dt>
+                <dd class="result-metrics__value" id="confidenceScore">
+                  0%
+                </dd>
+              </div>
+            </dl>
+
+            <div class="severity" aria-labelledby="severity-title">
+              <h3 class="severity__title" id="severity-title">
+                Severity Indicator
+              </h3>
+              <progress
+                class="severity__bar"
+                id="severityBar"
+                value="0"
+                max="100"
+              >
+                0%
+              </progress>
+            </div>
+          </article>
+
+          <article class="result-card result-card--recommendation">
+            <h2 class="result-card__title">Recommendation</h2>
+            <p class="result-card__text" id="recommendationText">
+              Your recommendation will appear here after the image has been
+              analyzed.
+            </p>
+          </article>
+
+          <aside
+            class="result-disclaimer"
+            id="medical-disclaimer"
+            aria-labelledby="disclaimer-title"
+          >
+            <h2 class="result-disclaimer__title" id="disclaimer-title">
+              Medical Disclaimer
+            </h2>
+            <p class="result-disclaimer__text">
+              SkinLens provides preliminary AI-powered information only. This
+              result is not a medical diagnosis and should not replace advice
+              from a qualified healthcare professional.
+            </p>
+          </aside>
+
+          <div class="result-dashboard__actions">
+            <a class="button button--primary" href="scan.html">
+              Scan Again
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="site-footer__text">
+        &copy; 2026 SkinLens. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
