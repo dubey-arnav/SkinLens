@@ -2,12 +2,9 @@
 // This file handles image upload, preview, Gemini AI analysis, storage, and results.
 
 // IMPORTANT:
-// This is a frontend-only student project example.
-// In a real production app, API keys should be kept on a backend server.
-// Clearly marked placeholder API key for this project:
-const GEMINI_API_KEY = "AIzaSyDFXQS7FOuikMWGR6ppex3HyWmdpEeEX0U";
-const GEMINI_API_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyDFXQS7FOuikMWGR6ppex3HyWmdpEeEX0U";
+// The Gemini API request now goes through a Vercel serverless function.
+// This keeps the API key out of the browser and away from public frontend code.
+const ANALYZE_API_URL = "/api/analyze";
 
 // Get elements from scan.html if they exist on the current page.
 const imageUpload = document.getElementById("imageUpload");
@@ -243,7 +240,8 @@ function parseGeminiJsonResponse(responseText) {
   return parsedResult;
 }
 
-// Send the uploaded image to Gemini Vision API and return a simple result object.
+// Send the uploaded image to our secure Vercel function.
+// The serverless function will call Gemini using process.env.GEMINI_API_KEY.
 async function analyzeImageWithGemini() {
   const savedImage = localStorage.getItem("skinLensUploadedImage");
 
@@ -266,39 +264,14 @@ async function analyzeImageWithGemini() {
   console.log("Image MIME type:", savedMimeType);
   console.log("Base64 image length:", base64Image.length);
 
-  const promptText =
-    "You are helping with a student healthcare AI project called SkinLens. " +
-    "Analyze visible skin abnormalities in this image only for preliminary educational risk awareness. " +
-    "Do not provide a medical diagnosis. Return only valid JSON with these exact keys: " +
-    "riskLevel, confidencePercentage, recommendation. " +
-    "Use a riskLevel such as Low, Medium, High, or Review Needed. " +
-    "Use confidencePercentage as a number from 0 to 100. " +
-    "Keep recommendation short and advise consulting a dermatologist for concerns. " +
-    "Do not include markdown, code fences, or extra explanation outside the JSON.";
-
   const requestBody = {
-    contents: [
-      {
-        role: "user",
-        parts: [
-          {
-            text: promptText,
-          },
-          {
-            inline_data: {
-              mime_type: savedMimeType,
-              data: base64Image,
-            },
-          },
-        ],
-      },
-    ],
+    imageData: base64Image,
+    mimeType: savedMimeType,
   };
 
-  console.log("Sending request to Gemini API:", GEMINI_API_URL);
-  console.log("Request body includes text prompt and inline Base64 image data.");
+  console.log("Sending image to secure analyze function:", ANALYZE_API_URL);
 
-  const response = await fetch(GEMINI_API_URL, {
+  const response = await fetch(ANALYZE_API_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -309,33 +282,29 @@ async function analyzeImageWithGemini() {
   if (!response.ok) {
     const errorText = await response.text();
 
-    console.error("Gemini API request failed.");
+    console.error("Analyze function request failed.");
     console.error("Status:", response.status);
     console.error("Status text:", response.statusText);
-    console.error("API error details:", errorText);
+    console.error("Analyze function error details:", errorText);
 
     throw new Error(
-      "Gemini API request failed. Check the browser console for details."
+      "Image analysis failed. Check the browser console for details."
     );
   }
 
   const data = await response.json();
-  console.log("Gemini API response:", data);
+  console.log("Analyze function response:", data);
 
-  const responseText = data.candidates?.[0]?.content?.parts
-    ?.map(function (part) {
-      return part.text || "";
-    })
-    .join("");
-
-  if (!responseText) {
-    console.error("Gemini response did not contain text:", data);
-    throw new Error("Gemini returned an empty or invalid response.");
+  if (
+    !data.riskLevel ||
+    data.confidencePercentage === undefined ||
+    !data.recommendation
+  ) {
+    console.error("Analyze function returned invalid JSON:", data);
+    throw new Error("The analysis response was invalid.");
   }
 
-  console.log("Gemini response text:", responseText);
-
-  return parseGeminiJsonResponse(responseText);
+  return data;
 }
 
 // Save the AI result so result.html can read it.
